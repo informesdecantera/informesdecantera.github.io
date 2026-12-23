@@ -30,6 +30,15 @@ th{color:var(--gold)}
 .filtros{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 select,input{background:#0a1a10;color:var(--text);border:1px solid #2c4a34;border-radius:8px;padding:9px}
 footer{text-align:center;color:var(--muted);padding:28px}
+.seccion-card{display:block;cursor:pointer;text-align:left;width:100%;color:inherit;font:inherit;text-decoration:none}
+.seccion-card:hover,.seccion-card:focus-visible{border-color:var(--gold);outline:none}
+.seccion-card.activa{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.cuenta{color:var(--lime);font-size:.85rem;font-weight:700}
+.filtro-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.filtro-bar.visible{display:flex}
+.filtro-bar button{background:#0a1a10;color:var(--text);border:1px solid var(--gold);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
+.filtro-bar button:hover{color:var(--gold)}
+#sin-contenido{display:none;color:var(--muted)}
 @media(max-width:640px){th:nth-child(5),td:nth-child(5),th:nth-child(6),td:nth-child(6){display:none}}
 </style>
 </head>
@@ -45,25 +54,28 @@ footer{text-align:center;color:var(--muted);padding:28px}
 </nav>
 <main>
 <section id="ultimo">
-<h2>Lo último</h2>
-<div class="grid">
-<article class="card"><p class="seccion">La joya oculta</p><h3>Luca Weinhandl</h3><p class="fecha">23 de diciembre de 2026</p><img src="img/luca-weinhandl.png" alt="Ficha de Luca Weinhandl"><p>17 años y ya internacional absoluto con Austria. El mediocentro del SK Sturm Graz (1,90 m) suma 1.219 minutos en la Bundesliga austriaca esta temporada y marcó en la previa de la Champions. Octavo debutante más joven de Austria.</p></article>
-<article class="card"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Japón</h3><p class="fecha">22 de diciembre de 2026</p><p>Campeones de Asia sub-17 y cuartofinalistas del Mundial: Takeuchi, Nakashima, Kimura, Saito y Kitahara, que debutó en la J1 con 15 años y 7 meses.</p></article>
-<article class="card"><p class="seccion">¿Qué fue de…?</p><h3>Bojan Krkić</h3><p class="fecha">19 de diciembre de 2026</p><p>La joya de La Masia que le quitó a Messi el récord de goleador más joven del Barça en Liga. En la cantera había marcado 423 goles, pero nunca terminó de asentarse como titular. Roma, Milan, Ajax, Stoke, Montreal y Vissel Kobe. Se retiró en 2023, con 32 años.</p></article>
-<article class="card"><p class="seccion">La joya oculta</p><h3>Orian Goren</h3><p class="fecha">18 de diciembre de 2026</p><img src="img/orian-goren.png" alt="Ficha de Orian Goren"><p>17 años y ya ha debutado con el primer equipo del Barça: 45 minutos en Copa en Zaragoza, entrando por Dani Olmo.</p></article>
-<article class="card"><p class="seccion">¿Qué fue de…?</p><h3>Freddy Adu</h3><p class="fecha">16 de diciembre de 2026</p><p>Debutó en la MLS con 14 años y lo llamaban el nuevo Pelé. Benfica, cesiones y peregrinaje hasta retirarse con 31 años.</p></article>
-<article class="card"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Francia</h3><p class="fecha">15 de diciembre de 2026</p><img src="img/1-lacine-megnan-pave.png" alt="Ficha de Laciné Megnan-Pavé"><p>Cinco promesas sub-18 de la fábrica francesa: Megnan-Pavé, Mandza, Munongo, Merrifield y Mouapa.</p></article>
+<h2 id="titulo-contenido">Lo último</h2>
+<div class="filtro-bar" id="filtro-bar"><span id="filtro-texto"></span><button type="button" id="ver-todo">Ver todo</button></div>
+<div class="grid" id="contenido-grid">
+<article class="card" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Luca Weinhandl</h3><p class="fecha">23 de diciembre de 2026</p><img src="img/luca-weinhandl.png" alt="Ficha de Luca Weinhandl"><p>17 años y ya internacional absoluto con Austria. El mediocentro del SK Sturm Graz (1,90 m) suma 1.219 minutos en la Bundesliga austriaca esta temporada y marcó en la previa de la Champions. Octavo debutante más joven de Austria.</p></article>
+<article class="card" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Japón</h3><p class="fecha">22 de diciembre de 2026</p><p>Campeones de Asia sub-17 y cuartofinalistas del Mundial: Takeuchi, Nakashima, Kimura, Saito y Kitahara, que debutó en la J1 con 15 años y 7 meses.</p></article>
+<article class="card" data-seccion="radar"><p class="seccion">El fin de semana bajo el radar</p><h3>El fin de semana bajo el radar</h3><p class="fecha">21 de diciembre de 2026</p><img src="img/radar-2026-12-21.png" alt="Cabecera de El fin de semana bajo el radar"><p>Merrifield debutó como profesional con el Nantes en Copa; Mandza y Megnan-Pavé, titulares también en la Copa de Francia. En España, Leganés 5-0 Real Madrid, Atlético 5-0 Rayo y Espanyol 2-0 Barça, líder invicto con 43 puntos.</p></article>
+<article class="card" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Bojan Krkić</h3><p class="fecha">19 de diciembre de 2026</p><p>La joya de La Masia que le quitó a Messi el récord de goleador más joven del Barça en Liga. En la cantera había marcado 423 goles, pero nunca terminó de asentarse como titular. Roma, Milan, Ajax, Stoke, Montreal y Vissel Kobe. Se retiró en 2023, con 32 años.</p></article>
+<article class="card" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Orian Goren</h3><p class="fecha">18 de diciembre de 2026</p><img src="img/orian-goren.png" alt="Ficha de Orian Goren"><p>17 años y ya ha debutado con el primer equipo del Barça: 45 minutos en Copa en Zaragoza, entrando por Dani Olmo.</p></article>
+<article class="card" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Freddy Adu</h3><p class="fecha">16 de diciembre de 2026</p><p>Debutó en la MLS con 14 años y lo llamaban el nuevo Pelé. Benfica, cesiones y peregrinaje hasta retirarse con 31 años.</p></article>
+<article class="card" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Francia</h3><p class="fecha">15 de diciembre de 2026</p><img src="img/1-lacine-megnan-pave.png" alt="Ficha de Laciné Megnan-Pavé"><p>Cinco promesas sub-18 de la fábrica francesa: Megnan-Pavé, Mandza, Munongo, Merrifield y Mouapa.</p></article>
 </div>
+<p id="sin-contenido">Todavía no hay publicaciones en esta sección. La primera llega esta semana.</p>
 </section>
 <section id="secciones">
 <h2>Secciones</h2>
 <div class="grid">
-<div class="card"><h3>El fin de semana bajo el radar</h3><p>Los lunes: resultados y actuaciones del fútbol juvenil, con prioridad a España.</p></div>
-<div class="card"><h3>Pidiendo paso</h3><p>Martes y viernes: los 5 mejores sub-18 de un país, con su ficha.</p></div>
-<div class="card"><h3>La joya oculta</h3><p>Miércoles: un sub-18 poco conocido con potencial de élite.</p></div>
-<div class="card"><h3>¿Qué fue de…?</h3><p>Jueves: promesas que no llegaron a estrella.</p></div>
-<div class="card"><h3>Grandes academias</h3><p>Sábado: una gran cantera cada semana.</p></div>
-<div class="card"><h3>Del barro al césped</h3><p>Domingo: historias del fútbol base.</p></div>
+<a href="#ultimo" class="card seccion-card" data-filtro="radar" data-titulo="El fin de semana bajo el radar"><h3>El fin de semana bajo el radar</h3><p>Los lunes: resultados y actuaciones del fútbol juvenil, con prioridad a España.</p><p class="cuenta" data-cuenta="radar"></p></a>
+<a href="#ultimo" class="card seccion-card" data-filtro="pidiendo" data-titulo="Pidiendo paso"><h3>Pidiendo paso</h3><p>Martes y viernes: los 5 mejores sub-18 de un país, con su ficha.</p><p class="cuenta" data-cuenta="pidiendo"></p></a>
+<a href="#ultimo" class="card seccion-card" data-filtro="joya" data-titulo="La joya oculta"><h3>La joya oculta</h3><p>Miércoles: un sub-18 poco conocido con potencial de élite.</p><p class="cuenta" data-cuenta="joya"></p></a>
+<a href="#ultimo" class="card seccion-card" data-filtro="quefue" data-titulo="¿Qué fue de…?"><h3>¿Qué fue de…?</h3><p>Jueves: promesas que no llegaron a estrella.</p><p class="cuenta" data-cuenta="quefue"></p></a>
+<a href="#ultimo" class="card seccion-card" data-filtro="academias" data-titulo="Grandes academias"><h3>Grandes academias</h3><p>Sábado: una gran cantera cada semana.</p><p class="cuenta" data-cuenta="academias"></p></a>
+<a href="#ultimo" class="card seccion-card" data-filtro="barro" data-titulo="Del barro al césped"><h3>Del barro al césped</h3><p>Domingo: historias del fútbol base.</p><p class="cuenta" data-cuenta="barro"></p></a>
 </div>
 </section>
 <section id="jugadores">
@@ -110,6 +122,36 @@ function pintar(){
 }
 ['busca','pais','club'].forEach(id=>document.getElementById(id).addEventListener('input',pintar));
 pintar();
+
+// Secciones clicables: filtran el contenido por sección
+const tarjetas=[...document.querySelectorAll('#contenido-grid [data-seccion]')];
+const botonesSeccion=[...document.querySelectorAll('.seccion-card')];
+function pintarCuentas(){
+ botonesSeccion.forEach(b=>{
+  const n=tarjetas.filter(t=>t.dataset.seccion===b.dataset.filtro).length;
+  b.querySelector('.cuenta').textContent=n===0?'Próximamente':(n===1?'1 publicación':n+' publicaciones');
+ });
+}
+function filtrarSeccion(clave,titulo){
+ let visibles=0;
+ tarjetas.forEach(t=>{
+  const mostrar=!clave||t.dataset.seccion===clave;
+  t.style.display=mostrar?'':'none';
+  if(mostrar)visibles++;
+ });
+ botonesSeccion.forEach(b=>{
+  const activa=b.dataset.filtro===clave;
+  b.classList.toggle('activa',activa);
+ });
+ document.getElementById('titulo-contenido').textContent=clave?titulo:'Lo último';
+ document.getElementById('filtro-texto').textContent=clave?('Mostrando todo el contenido de «'+titulo+'» ('+visibles+(visibles===1?' publicación':' publicaciones')+')'):'';
+ document.getElementById('filtro-bar').classList.toggle('visible',!!clave);
+ document.getElementById('sin-contenido').style.display=(clave&&visibles===0)?'block':'none';
+ if(clave)document.getElementById('ultimo').scrollIntoView({behavior:'smooth'});
+}
+botonesSeccion.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();filtrarSeccion(b.dataset.filtro,b.dataset.titulo);}));
+document.getElementById('ver-todo').addEventListener('click',()=>filtrarSeccion(null,null));
+pintarCuentas();
 </script>
 </body>
 </html>
