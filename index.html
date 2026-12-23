@@ -39,6 +39,17 @@ footer{text-align:center;color:var(--muted);padding:28px}
 .filtro-bar button{background:#0a1a10;color:var(--text);border:1px solid var(--gold);border-radius:999px;padding:8px 14px;cursor:pointer;font:inherit}
 .filtro-bar button:hover{color:var(--gold)}
 #sin-contenido{display:none;color:var(--muted)}
+.card[data-articulo]{cursor:pointer}
+.card[data-articulo]:hover{border-color:var(--gold)}
+.leer-mas{color:var(--lime);font-weight:700}
+#articulo{display:none;max-width:760px;margin:0 auto}
+#articulo.visible{display:block}
+.volver{background:#0a1a10;color:var(--text);border:1px solid var(--gold);border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;margin-bottom:18px}
+.volver:hover{color:var(--gold)}
+.tuit{background:var(--card);border:1px solid #23402c;border-radius:14px;padding:18px;margin:0 0 14px;line-height:1.55}
+.tuit img{width:100%;border-radius:10px;margin-top:12px}
+.tuit p{margin:0 0 10px;white-space:pre-line}
+.tuit p:last-child{margin-bottom:0}
 @media(max-width:640px){th:nth-child(5),td:nth-child(5),th:nth-child(6),td:nth-child(6){display:none}}
 </style>
 </head>
@@ -57,13 +68,13 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <h2 id="titulo-contenido">Lo último</h2>
 <div class="filtro-bar" id="filtro-bar"><span id="filtro-texto"></span><button type="button" id="ver-todo">Ver todo</button></div>
 <div class="grid" id="contenido-grid">
-<article class="card" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Luca Weinhandl</h3><p class="fecha">23 de diciembre de 2026</p><img src="img/luca-weinhandl.png" alt="Ficha de Luca Weinhandl"><p>17 años y ya internacional absoluto con Austria. El mediocentro del SK Sturm Graz (1,90 m) suma 1.219 minutos en la Bundesliga austriaca esta temporada y marcó en la previa de la Champions. Octavo debutante más joven de Austria.</p></article>
-<article class="card" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Japón</h3><p class="fecha">22 de diciembre de 2026</p><p>Campeones de Asia sub-17 y cuartofinalistas del Mundial: Takeuchi, Nakashima, Kimura, Saito y Kitahara, que debutó en la J1 con 15 años y 7 meses.</p></article>
-<article class="card" data-seccion="radar"><p class="seccion">El fin de semana bajo el radar</p><h3>El fin de semana bajo el radar</h3><p class="fecha">21 de diciembre de 2026</p><img src="img/radar-2026-12-21.png" alt="Cabecera de El fin de semana bajo el radar"><p>Merrifield debutó como profesional con el Nantes en Copa; Mandza y Megnan-Pavé, titulares también en la Copa de Francia. En España, Leganés 5-0 Real Madrid, Atlético 5-0 Rayo y Espanyol 2-0 Barça, líder invicto con 43 puntos.</p></article>
-<article class="card" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Bojan Krkić</h3><p class="fecha">19 de diciembre de 2026</p><p>La joya de La Masia que le quitó a Messi el récord de goleador más joven del Barça en Liga. En la cantera había marcado 423 goles, pero nunca terminó de asentarse como titular. Roma, Milan, Ajax, Stoke, Montreal y Vissel Kobe. Se retiró en 2023, con 32 años.</p></article>
-<article class="card" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Orian Goren</h3><p class="fecha">18 de diciembre de 2026</p><img src="img/orian-goren.png" alt="Ficha de Orian Goren"><p>17 años y ya ha debutado con el primer equipo del Barça: 45 minutos en Copa en Zaragoza, entrando por Dani Olmo.</p></article>
-<article class="card" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Freddy Adu</h3><p class="fecha">16 de diciembre de 2026</p><p>Debutó en la MLS con 14 años y lo llamaban el nuevo Pelé. Benfica, cesiones y peregrinaje hasta retirarse con 31 años.</p></article>
-<article class="card" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Francia</h3><p class="fecha">15 de diciembre de 2026</p><img src="img/1-lacine-megnan-pave.png" alt="Ficha de Laciné Megnan-Pavé"><p>Cinco promesas sub-18 de la fábrica francesa: Megnan-Pavé, Mandza, Munongo, Merrifield y Mouapa.</p></article>
+<article class="card" data-articulo="weinhandl" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Luca Weinhandl</h3><p class="fecha">23 de diciembre de 2026</p><img src="img/luca-weinhandl.png" alt="Ficha de Luca Weinhandl"><p>17 años y ya internacional absoluto con Austria. El mediocentro del SK Sturm Graz (1,90 m) suma 1.219 minutos en la Bundesliga austriaca esta temporada y marcó en la previa de la Champions. Octavo debutante más joven de Austria.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="japon" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Japón</h3><p class="fecha">22 de diciembre de 2026</p><p>Campeones de Asia sub-17 y cuartofinalistas del Mundial: Takeuchi, Nakashima, Kimura, Saito y Kitahara, que debutó en la J1 con 15 años y 7 meses.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="radar-2026-12-21" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="radar"><p class="seccion">El fin de semana bajo el radar</p><h3>El fin de semana bajo el radar</h3><p class="fecha">21 de diciembre de 2026</p><img src="img/radar-2026-12-21.png" alt="Cabecera de El fin de semana bajo el radar"><p>Merrifield debutó como profesional con el Nantes en Copa; Mandza y Megnan-Pavé, titulares también en la Copa de Francia. En España, Leganés 5-0 Real Madrid, Atlético 5-0 Rayo y Espanyol 2-0 Barça, líder invicto con 43 puntos.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="bojan" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Bojan Krkić</h3><p class="fecha">19 de diciembre de 2026</p><p>La joya de La Masia que le quitó a Messi el récord de goleador más joven del Barça en Liga. En la cantera había marcado 423 goles, pero nunca terminó de asentarse como titular. Roma, Milan, Ajax, Stoke, Montreal y Vissel Kobe. Se retiró en 2023, con 32 años.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="goren" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="joya"><p class="seccion">La joya oculta</p><h3>Orian Goren</h3><p class="fecha">18 de diciembre de 2026</p><img src="img/orian-goren.png" alt="Ficha de Orian Goren"><p>17 años y ya ha debutado con el primer equipo del Barça: 45 minutos en Copa en Zaragoza, entrando por Dani Olmo.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="adu" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="quefue"><p class="seccion">¿Qué fue de…?</p><h3>Freddy Adu</h3><p class="fecha">16 de diciembre de 2026</p><p>Debutó en la MLS con 14 años y lo llamaban el nuevo Pelé. Benfica, cesiones y peregrinaje hasta retirarse con 31 años.</p><p class="leer-mas">Leer artículo completo →</p></article>
+<article class="card" data-articulo="francia" tabindex="0" role="link" aria-label="Leer artículo completo" data-seccion="pidiendo"><p class="seccion">Pidiendo paso</p><h3>Los 5 de Francia</h3><p class="fecha">15 de diciembre de 2026</p><img src="img/1-lacine-megnan-pave.png" alt="Ficha de Laciné Megnan-Pavé"><p>Cinco promesas sub-18 de la fábrica francesa: Megnan-Pavé, Mandza, Munongo, Merrifield y Mouapa.</p><p class="leer-mas">Leer artículo completo →</p></article>
 </div>
 <p id="sin-contenido">Todavía no hay publicaciones en esta sección. La primera llega esta semana.</p>
 </section>
@@ -87,6 +98,15 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <select id="club"><option value="">Todos los clubes</option></select>
 </div>
 <div id="tablas"></div>
+</section>
+<section id="articulo" aria-live="polite">
+<button type="button" class="volver" id="volver">← Volver</button>
+<p class="seccion" id="art-seccion"></p>
+<h2 id="art-titulo" style="border:none;margin-top:0"></h2>
+<p class="fecha" id="art-fecha"></p>
+<div id="art-cuerpo"></div>
+<p><a id="art-x" href="https://x.com/canterainformes">Ver la publicación en X</a></p>
+<button type="button" class="volver" id="volver2">← Volver</button>
 </section>
 </main>
 <footer>Informes de Cantera · <a href="https://x.com/canterainformes">@canterainformes</a></footer>
@@ -152,6 +172,50 @@ function filtrarSeccion(clave,titulo){
 botonesSeccion.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();filtrarSeccion(b.dataset.filtro,b.dataset.titulo);}));
 document.getElementById('ver-todo').addEventListener('click',()=>filtrarSeccion(null,null));
 pintarCuentas();
+// Artículos completos: cada tarjeta abre todos los tuits de la publicación
+const articulos={"weinhandl": {"seccion": "La joya oculta", "titulo": "Luca Weinhandl", "fecha": "23 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2135817467217727697", "posts": [{"t": "💎 Luca Weinhandl, 17 años y ya internacional absoluto con Austria.\n\nEl mediocentro del @SKSturm (1,90 m) suma 1.219 minutos en liga esta temporada y marcó en la previa de la Champions.\n\nOctavo debutante más joven de Austria.\n\n#FutbolBase #sturmgraz #NXGN", "img": "img/luca-weinhandl.png", "alt": "Ficha de Luca Weinhandl"}]}, "japon": {"seccion": "Pidiendo paso", "titulo": "Los 5 de Japón", "fecha": "22 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2135455712386150749", "posts": [{"t": "🇯🇵 Pidiendo paso: los 5 de Japón\n\nCampeones de Asia sub-17 y cuartofinalistas del Mundial de la categoría, cayendo 0-1 ante Francia en el 85'. Esta generación japonesa viene fuerte.\n\nCinco nombres a seguir, del 5 al 1 👇\n\n#FutbolBase #Japon #NXGN"}, {"t": "5️⃣ Yuzo Takeuchi (Nagoya Grampus)\n\nCentral zurdo de 16 años y 1,83 m. Titular en la defensa de Japón en el Mundial sub-17, con más de 450 minutos en el torneo.\n\nEl más joven de los cinco y ya con dorsal del primer equipo del Nagoya.\n\n#Cantera #NagoyaGrampus #U17WC", "img": "img/5-yuzo-takeuchi.png", "alt": "Ficha de Yuzo Takeuchi"}, {"t": "4️⃣ Riku Nakashima (FC Tokyo)\n\nMediocentro zurdo que conecta el juego y llega: marcó ante Honduras y Corea del Sur en el Mundial sub-17.\n\nEn octubre el FC Tokyo lo registró con el primer equipo, así que ya puede jugar en la J.League.\n\n#FutbolFormativo #FCTokyo #U17WC", "img": "img/4-riku-nakashima.png", "alt": "Ficha de Riku Nakashima"}, {"t": "3️⃣ Kazato Kimura (Kawasaki Frontale)\n\nCarrilero izquierdo a pierna cambiada: buen 1 contra 1, se asocia y rompe por dentro.\n\nSu golazo ante Colombia en octavos, elegido mejor jugador del partido, metió a Japón en cuartos.\n\n#Cantera #KawasakiFrontale #Wonderkid", "img": "img/3-kazato-kimura.png", "alt": "Ficha de Kazato Kimura"}, {"t": "2️⃣ Kakeru Saito (Yokohama FC)\n\nEl 9 de Japón: 4 goles en el Mundial sub-17, uno de cabeza ante Corea del Sur para abrir el 3-0.\n\nDebutó en la J2 en septiembre con 17 años. Ataca el área como si llevara años haciéndolo.\n\n#FutbolBase #YokohamaFC #U17WC", "img": "img/2-kakeru-saito.png", "alt": "Ficha de Kakeru Saito"}, {"t": "1️⃣ Maki Kitahara (Fujieda MYFC, cedido por el FC Tokyo)\n\nDebutó en la J1 con 15 años y 7 meses, el más joven de la historia de la liga. MVP y pichichi (6) de la Copa de Asia sub-17 y 4 goles en el Mundial.\n\nEl 10 de esta generación. Apuntad el nombre.\n\n#Cantera #Kitahara #NXGN", "img": "img/1-maki-kitahara.png", "alt": "Ficha de Maki Kitahara"}, {"t": "Japón no para de sacar talento y esta camada apunta alto. ¿Con cuál de los cinco os quedáis?"}]}, "radar-2026-12-21": {"seccion": "El fin de semana bajo el radar", "titulo": "El fin de semana bajo el radar", "fecha": "21 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2134953734665105539", "posts": [{"t": "📡 El fin de semana bajo el radar\n\nEmpezamos por los nuestros: Loan Merrifield, con ficha la semana pasada, debutó como profesional con el Nantes. Entró en el 71' en la Copa ante el Versailles (3-0). La noche fue mala para su equipo; para él, inolvidable.\n\n#Cantera #FCNantes", "img": "img/radar-2026-12-21.png", "alt": "Cabecera de El fin de semana bajo el radar"}, {"t": "Y dos titulares más en la Copa de Francia:\n\nXavier Mandza jugó todo el Niza 3-1 Toulouse.\nLaciné Megnan-Pavé salió de inicio en el Montpellier 4-2 La Tamponnaise y fue sustituido en el 67'.\n\nLos de la ficha de Francia ya están en dinámica de primer equipo.\n\n#FutbolBase #Ligue1"}, {"t": "En España, cierre de primera vuelta juvenil con dos manitas en Madrid:\n\nLeganés 5-0 Real Madrid, líder de su grupo.\nAtlético 5-0 Rayo.\n\nY en Barcelona, el Espanyol ganó el derbi al Barça (2-0) y sigue líder e invicto con 43 puntos.\n\n#DivisionDeHonor #FutbolBase"}, {"t": "Fuera, goleadas de las que se quedan en la retina:\n\nSouthampton sub-18 1-8 Aston Villa\nLyon sub-19 7-1 Metz\nAmiens sub-19 8-2 Rouen\nLiverpool sub-18 4-0 Newcastle\n\nEn Italia, derbi sin goles: Inter 0-0 Milan en la Primavera.\n\n#Cantera #NXGN"}, {"t": "Actuaciones del finde:\n\nDiego Matute (Celta): hat-trick en el 1-4 al Sporting.\nR. Hammond (Aston Villa): cuatro goles en el 1-8.\nManero (Leganés): doblete a balón parado ante el Madrid.\n\nEl nombre a seguir: Merrifield. Ya debutó; ahora, a ganarse minutos.\n\n#FutbolBase"}]}, "bojan": {"seccion": "¿Qué fue de…?", "titulo": "¿Qué fue de Bojan Krkić?", "fecha": "19 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2134367560955044296", "posts": [{"t": "¿Qué fue de Bojan Krkić? La joya de La Masia que debutó con el Barça con 17 años y le quitó a Messi el récord de goleador más joven del club en Liga. En la cantera había marcado 423 goles. 👇\n@BoKrkic\n#FutbolBase #Bojan #LaMasia", "img": "img/bojan-krkic.jpg", "alt": "Bojan Krkić"}, {"t": "En su primera temporada, la 2007/08, jugó 48 partidos y marcó 12 goles. Su primer gol en Liga llegó con 17 años y 51 días. Parecía cuestión de tiempo que se asentara como titular, pero nunca terminó de hacerlo."}, {"t": "En 2011 salió a la Roma. Después vinieron Milan y Ajax, y en 2014 el Stoke City, con cesiones a Mainz y Alavés. Mucho cambio de equipo y poca continuidad en todos."}, {"t": "Sus últimas paradas fueron el Montreal Impact y el Vissel Kobe japonés. Se retiró en 2023, con 32 años. Talento le sobraba; lo que nunca tuvo fue un sitio donde quedarse."}]}, "goren": {"seccion": "La joya oculta", "titulo": "Orian Goren", "fecha": "18 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2134005453596028958", "posts": [{"t": "💎 LA JOYA OCULTA | Orian Goren\n\n17 años y ya ha debutado con el primer equipo del @FCBarcelona: 45 minutos en Copa en Zaragoza, entrando por Dani Olmo.\n\nInterior israelí de La Masia: 1 gol y 1 asistencia en 9 partidos con el Barça Atlètic.\n\n#Cantera #LaMasia #NXGN", "img": "img/orian-goren.png", "alt": "Ficha de Orian Goren"}]}, "adu": {"seccion": "¿Qué fue de…?", "titulo": "¿Qué fue de Freddy Adu?", "fecha": "16 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2133281621222506855", "posts": [{"t": "¿Qué fue de Freddy Adu? Debutó en la MLS con 14 años y lo llamaban el nuevo Pelé. Nike le firmó un contrato millonario siendo un crío y en EE. UU. era ya una estrella antes de ser mayor de edad. 👇\n#FutbolBase #FreddyAdu #MLS", "img": "img/freddy-adu.jpg", "alt": "Freddy Adu"}, {"t": "Con 18 años fichó por el Benfica. No se asentó y empezó el carrusel de cesiones: Mónaco, Belenenses, Aris y Rizespor. En ninguno encontró continuidad."}, {"t": "En 2011 volvió a EE. UU. con el Philadelphia Union. Después, más peregrinaje: Bahia en Brasil, Jagodina en Serbia, KuPS en Finlandia y ligas menores estadounidenses."}, {"t": "Su último equipo fue el Österlen sueco, en 2021. Se marchó sin jugar un partido oficial y se retiró con 31 años. La etiqueta de «nuevo Pelé» le pesó desde los 14."}]}, "francia": {"seccion": "Pidiendo paso", "titulo": "Los 5 de Francia", "fecha": "15 de diciembre de 2026", "x": "https://x.com/canterainformes/status/2132926058613612763", "posts": [{"t": "🇫🇷 FRANCIA, la fábrica que no para de producir talento.\n\nSu generación 2009 acaba de ser semifinalista del Mundial sub-17. Hoy os traigo 5 promesas sub-18 que en España casi nadie conoce todavía.\n\nDel 5 al 1. Dentro hilo 🧵\n#Cantera #FutbolBase #Francia"}, {"t": "🧤 5. THÂO MOUAPA (17 años, Stade Rennais)\n\nTitular en 7 partidos del Mundial sub-17, con Francia cuarta. Profesional hasta 2030: el primer nacido en 2009 del Rennes en firmar como pro.\n\nEnvergadura, presencia y paradas que valen eliminatorias.", "img": "img/5-thao-mouapa.png", "alt": "Ficha de Thâo Mouapa"}, {"t": "⚡ 4. LOAN MERRIFIELD (17 años, FC Nantes)\n\nMáximo goleador francés en el Mundial sub-17: 3 goles y 1 asistencia. La FIFA lo incluyó entre las 10 revelaciones del torneo.\n\nZurdo, rapidísimo y con recorte desde la derecha. Aún sin debutar en liga: llegas a tiempo.", "img": "img/4-loan-merrifield.png", "alt": "Ficha de Loan Merrifield"}, {"t": "🧠 3. BELIEVE MUNONGO (17 años, FC Metz)\n\nDebutó en Ligue 1 con 16 años, el más joven del Metz en primera, y ya suma 11 partidos en la élite.\n\nMediocentro de 1,88 m que recupera, conduce y rompe líneas. Capitán de Francia en el Europeo sub-17.", "img": "img/3-believe-munongo.png", "alt": "Ficha de Believe Munongo"}, {"t": "🛡️ 2. XAVIER MANDZA (17 años, OGC Niza)\n\nCentral zurdo ya titular en Ligue 1: 11 partidos, 9 titularidades y 829 minutos con 17 años.\n\nFormado como centrocampista, así que sale jugando limpio. Ya es Francia sub-19. El más hecho de la lista.", "img": "img/2-xavier-mandza.png", "alt": "Ficha de Xavier Mandza"}, {"t": "🔥 1. LACINÉ MEGNAN-PAVÉ (16 años, Montpellier)\n\nFirmó como profesional con 15 años, debutó marcando a los 5 minutos y es el goleador más joven de la historia de su club.\n\n4 goles y 2 asistencias en Ligue 2 con 16 años. El nombre a seguir.", "img": "img/1-lacine-megnan-pave.png", "alt": "Ficha de Laciné Megnan-Pavé"}, {"t": "Las notas de las fichas son valoración de Informes de Cantera; los datos están verificados y, donde no había dato fiable, pone «Sin dato».\n\n¿Quién falta en esta lista? ¿Qué país queréis el próximo? 👇\n#Cantera #FutbolBase"}]}};
+const seccionesHome=['ultimo','secciones','jugadores'];
+function abrirArticulo(clave){
+ const a=articulos[clave]; if(!a)return;
+ document.getElementById('art-seccion').textContent=a.seccion;
+ document.getElementById('art-titulo').textContent=a.titulo;
+ document.getElementById('art-fecha').textContent=a.fecha;
+ document.getElementById('art-x').href=a.x;
+ const cuerpo=document.getElementById('art-cuerpo'); cuerpo.innerHTML='';
+ a.posts.forEach(post=>{
+  const div=document.createElement('div'); div.className='tuit';
+  post.t.split('\n\n').forEach(par=>{
+   const p=document.createElement('p'); p.textContent=par; div.appendChild(p);
+  });
+  if(post.img){const img=document.createElement('img'); img.src=post.img; img.alt=post.alt||''; img.loading='lazy'; div.appendChild(img);}
+  cuerpo.appendChild(div);
+ });
+ seccionesHome.forEach(id=>document.getElementById(id).style.display='none');
+ document.getElementById('articulo').classList.add('visible');
+ document.title=a.titulo+' — Informes de Cantera';
+ window.scrollTo({top:0});
+}
+function cerrarArticulo(){
+ document.getElementById('articulo').classList.remove('visible');
+ seccionesHome.forEach(id=>document.getElementById(id).style.display='');
+ document.title='Informes de Cantera — El radar del fútbol base';
+}
+function ruta(){
+ const m=location.hash.match(/^#articulo\/(.+)$/);
+ if(m&&articulos[m[1]])abrirArticulo(m[1]); else cerrarArticulo();
+}
+document.querySelectorAll('[data-articulo]').forEach(c=>{
+ const ir=()=>{location.hash='articulo/'+c.dataset.articulo;};
+ c.addEventListener('click',ir);
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();}});
+});
+['volver','volver2'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+ if(history.length>1&&location.hash.startsWith('#articulo/'))history.back();
+ else{location.hash='ultimo';}
+}));
+window.addEventListener('hashchange',ruta);
+ruta();
+
 </script>
 </body>
 </html>
