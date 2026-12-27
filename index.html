@@ -62,6 +62,8 @@ footer{text-align:center;color:var(--muted);padding:28px}
 body.vista-seccion #inicio,body.vista-seccion #video,body.vista-seccion #secciones,body.vista-seccion #jugadores{display:none}
 body.vista-seccion-vhs #inicio,body.vista-seccion-vhs #ultimo,body.vista-seccion-vhs #secciones,body.vista-seccion-vhs #jugadores{display:none}
 body.vista-articulo #inicio,body.vista-articulo #ultimo,body.vista-articulo #video,body.vista-articulo #secciones,body.vista-articulo #jugadores{display:none}
+body.vista-video #inicio,body.vista-video #ultimo,body.vista-video #secciones,body.vista-video #jugadores{display:none}
+body.vista-video #volver-video,body.vista-seccion-vhs #volver-video{display:inline-block!important}
 </style>
 </head>
 <body>
@@ -96,6 +98,7 @@ body.vista-articulo #inicio,body.vista-articulo #ultimo,body.vista-articulo #vid
 <p id="sin-resultados" style="display:none;color:var(--muted)">Sin resultados para esa búsqueda.</p>
 </section>
 <section id="video">
+<button type="button" class="volver" id="volver-video" style="display:none">← Volver</button>
 <h2 id="titulo-video">Vídeo</h2>
 <p>Todos nuestros vídeos de YouTube, sin salir de la web.</p>
 <div class="grid">
@@ -221,6 +224,7 @@ function aplicarFiltros(){
  document.getElementById('sin-resultados').style.display=(q&&visibles===0)?'block':'none';
  document.body.classList.toggle('vista-seccion',!!seccionActual&&seccionActual!=='vhs');
  document.body.classList.toggle('vista-seccion-vhs',seccionActual==='vhs');
+ if(seccionActual)document.body.classList.remove('vista-video');
  if(seccionActual)document.title=tituloActual+' — Informes de Cantera';
  document.getElementById('titulo-video').textContent=seccionActual==='vhs'?'Estrellas del VHS':'Vídeo';
 }
@@ -231,6 +235,7 @@ function filtrarSeccion(clave,titulo){
 }
 // Los enlaces de seccion usan hash #seccion/clave: vista propia, sin el resto de la web debajo
 document.getElementById('ver-todo').addEventListener('click',()=>{document.getElementById('busca-articulos').value='';location.hash='secciones';});
+document.getElementById('volver-video').addEventListener('click',()=>{location.hash=seccionActual==='vhs'?'secciones':'inicio';});
 document.getElementById('busca-articulos').addEventListener('input',aplicarFiltros);
 document.getElementById('limpiar-busqueda').addEventListener('click',()=>{document.getElementById('busca-articulos').value='';aplicarFiltros();document.getElementById('busca-articulos').focus();});
 pintarCuentas();
@@ -283,7 +288,17 @@ function ruta(){
   const b=botonesSeccion.find(x=>x.dataset.filtro===ms[1]);
   if(b){filtrarSeccion(b.dataset.filtro,b.dataset.titulo);return;}
  }
- // Inicio / Secciones / Jugadores / Video / Lo ultimo: salir de la vista de seccion
+ // Vídeo: vista propia, sin el resto de la web debajo
+ if(location.hash==='#video'){
+  if(seccionActual){document.getElementById('busca-articulos').value='';filtrarSeccion(null,null);}
+  document.body.classList.add('vista-video');
+  document.getElementById('titulo-video').textContent='Vídeo';
+  document.title='Vídeo — Informes de Cantera';
+  window.scrollTo({top:0});
+  return;
+ }
+ document.body.classList.remove('vista-video');
+ // Inicio / Secciones / Jugadores / Lo ultimo: salir de la vista de seccion
  if(seccionActual){document.getElementById('busca-articulos').value='';filtrarSeccion(null,null);}
  const destino=location.hash.slice(1);
  const el=destino&&document.getElementById(destino);
