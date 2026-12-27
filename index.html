@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Informes de Cantera — El radar del fútbol base</title>
+<script data-goatcounter="https://informesdecantera.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <meta name="description" content="Descubriendo a las estrellas del mañana antes que nadie. Hilos, datos y seguimiento a promesas sub-18.">
 <style>
 :root{--navy:#0a1f3d;--gold:#d4af37;--green:#0b3d20;--lime:#a3e635;--bg:#07130c;--card:#0e2417;--text:#f2f7f2;--muted:#b9cbb9}
@@ -26,7 +27,7 @@ main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
 h2{border-bottom:2px solid var(--gold);padding-bottom:6px;margin-top:42px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid #23402c;border-radius:14px;padding:16px}
-.card img{width:100%;border-radius:10px}
+.card img{width:100%;border-radius:10px}.video-card iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:10px;background:#000}.video-card.largo iframe{aspect-ratio:16/9}
 .fecha{color:var(--muted);font-size:.85rem}
 .seccion{color:var(--gold);font-weight:700;font-size:.85rem;text-transform:uppercase}
 a{color:var(--lime)}
@@ -62,7 +63,7 @@ footer{text-align:center;color:var(--muted);padding:28px}
 </head>
 <body>
 <nav aria-label="Menú principal">
-<a href="#inicio">Inicio</a><a href="#secciones">Secciones</a><a href="#jugadores">Jugadores</a><a href="https://x.com/canterainformes">X</a><a href="https://www.youtube.com/@canterainformes">YouTube</a>
+<a href="#inicio">Inicio</a><a href="#secciones">Secciones</a><a href="#jugadores">Jugadores</a><a href="#video">Vídeo</a><a href="https://x.com/canterainformes">X</a><a href="https://www.youtube.com/@canterainformes">YouTube</a>
 </nav>
 <header id="inicio">
 <img src="img/logo.png" alt="Logo de Informes de Cantera">
@@ -91,6 +92,17 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <p id="sin-contenido">Todavía no hay publicaciones en esta sección. La primera llega esta semana.</p>
 <p id="sin-resultados" style="display:none;color:var(--muted)">Sin resultados para esa búsqueda.</p>
 </section>
+<section id="video">
+<h2>Vídeo</h2>
+<p>Todos nuestros vídeos de YouTube, sin salir de la web.</p>
+<div class="grid">
+<!-- ESTRELLAS DEL VHS: insertar aquí Mostovoi cuando se publique -->
+<article class="card video-card"><p class="seccion">Vídeo</p><h3>¿Etta Eyong tiene 23 o 26 años?</h3><p class="fecha">27 de diciembre de 2026</p><iframe src="https://www.youtube-nocookie.com/embed/_NKWa3pucuA" title="¿Etta Eyong tiene 23 o 26 años?" loading="lazy" allowfullscreen></iframe></article>
+<article class="card video-card"><p class="seccion">Vídeo</p><h3>Matej Strika: asistencia al minuto de debutar</h3><p class="fecha">27 de diciembre de 2026</p><iframe src="https://www.youtube-nocookie.com/embed/xgMs28M0KGA" title="Matej Strika" loading="lazy" allowfullscreen></iframe></article>
+<article class="card video-card"><p class="seccion">Está sonando</p><h3>Álvaro Montoro para el Betis</h3><p class="fecha">26 de diciembre de 2026</p><iframe src="https://www.youtube-nocookie.com/embed/xKueXICXYqM" title="Álvaro Montoro para el Betis" loading="lazy" allowfullscreen></iframe></article>
+<article class="card video-card"><p class="seccion">Vídeo</p><h3>Luca Weinhandl, 17 años e internacional absoluto</h3><p class="fecha">26 de diciembre de 2026</p><iframe src="https://www.youtube-nocookie.com/embed/IVB1BMqPnLM" title="Luca Weinhandl" loading="lazy" allowfullscreen></iframe></article>
+</div>
+</section>
 <section id="secciones">
 <h2>Secciones</h2>
 <div class="grid">
@@ -99,6 +111,7 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <a href="#ultimo" class="card seccion-card" data-filtro="joya" data-titulo="La joya oculta"><h3>La joya oculta</h3><p>Miércoles: un sub-18 poco conocido con potencial de élite.</p><p class="cuenta" data-cuenta="joya"></p></a>
 <a href="#ultimo" class="card seccion-card" data-filtro="quefue" data-titulo="¿Qué fue de…?"><h3>¿Qué fue de…?</h3><p>Jueves: promesas que no llegaron a estrella.</p><p class="cuenta" data-cuenta="quefue"></p></a>
 <a href="#ultimo" class="card seccion-card" data-filtro="academias" data-titulo="Grandes academias"><h3>Grandes academias</h3><p>Sábado: una gran cantera cada semana.</p><p class="cuenta" data-cuenta="academias"></p></a>
+<a href="#video" class="card seccion-card"><h3>Estrellas del VHS</h3><p>Domingo 21:00: vídeo largo de una leyenda retirada.</p><p class="cuenta">Vídeo</p></a>
 <a href="#ultimo" class="card seccion-card" data-filtro="barro" data-titulo="Del barro al césped"><h3>Del barro al césped</h3><p>Domingo: historias del fútbol base.</p><p class="cuenta" data-cuenta="barro"></p></a>
 </div>
 </section>
@@ -124,7 +137,7 @@ footer{text-align:center;color:var(--muted);padding:28px}
 <button type="button" class="volver" id="volver2">← Volver</button>
 </section>
 </main>
-<footer>Informes de Cantera · <a href="https://x.com/canterainformes">@canterainformes</a> · <a href="https://www.youtube.com/@canterainformes">YouTube</a></footer>
+<footer>Informes de Cantera · <a href="https://x.com/canterainformes">@canterainformes</a> · <a href="https://www.youtube.com/@canterainformes">YouTube</a> · <a href="mailto:informesdecantera@gmail.com">informesdecantera@gmail.com</a></footer>
 <script>
 const datos={
 "2010":[{n:"Yuzo Takeuchi",p:"Japón",c:"Nagoya Grampus",pos:"Central",nac:"27/05/2010",nota:74,url:"https://x.com/canterainformes/status/2135455714780877253"},{n:"Laciné Megnan-Pavé",p:"Francia",c:"Montpellier HSC",pos:"Delantero centro",nac:"07/03/2010",nota:84,url:"https://x.com/canterainformes/status/2132926072274735159"}],
